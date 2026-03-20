@@ -1,0 +1,110 @@
+<mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="2" value="" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F8FAFC;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="20" y="20" width="1320" height="740" as="geometry"/>
+    </mxCell>
+    <mxCell id="3" value="mcp-model-proxy 核心调用流程" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=26;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+      <mxGeometry x="50" y="40" width="520" height="34" as="geometry"/>
+    </mxCell>
+    <mxCell id="4" value="客户端发起 ask_model，本地 MCP 代理统一转发到 Claude 兼容上游，再把结果归一化回传。" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#64748B;" vertex="1" parent="1">
+      <mxGeometry x="50" y="82" width="700" height="24" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="10" value="" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEF4FF;strokeColor=#93C5FD;strokeWidth=2;arcSize=20;" vertex="1" parent="1">
+      <mxGeometry x="50" y="140" width="280" height="500" as="geometry"/>
+    </mxCell>
+    <mxCell id="11" value="宿主客户端" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="1">
+      <mxGeometry x="80" y="165" width="180" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="12" value="Claude Code" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#BFDBFE;strokeWidth=1.5;fontSize=16;fontStyle=1;fontColor=#0F172A;arcSize=16;" vertex="1" parent="1">
+      <mxGeometry x="80" y="220" width="220" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="13" value="MCP Inspector" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#BFDBFE;strokeWidth=1.5;fontSize=16;fontStyle=1;fontColor=#0F172A;arcSize=16;" vertex="1" parent="1">
+      <mxGeometry x="80" y="294" width="220" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="14" value="Cursor / VS Code" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#BFDBFE;strokeWidth=1.5;fontSize=16;fontStyle=1;fontColor=#0F172A;arcSize=16;" vertex="1" parent="1">
+      <mxGeometry x="80" y="368" width="220" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="15" value="发起 tools/call&#xa;name = ask_model" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=1.5;fontSize=14;fontStyle=1;fontColor=#1E3A8A;arcSize=18;" vertex="1" parent="1">
+      <mxGeometry x="80" y="452" width="220" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="16" value="收到统一结果&#xa;{ model, usage, text }" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E0F2FE;strokeColor=#38BDF8;strokeWidth=1.5;fontSize=14;fontStyle=1;fontColor=#0C4A6E;arcSize=18;" vertex="1" parent="1">
+      <mxGeometry x="80" y="540" width="220" height="72" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="20" value="" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F7F3FF;strokeColor=#C4B5FD;strokeWidth=2;arcSize=20;" vertex="1" parent="1">
+      <mxGeometry x="360" y="110" width="520" height="530" as="geometry"/>
+    </mxCell>
+    <mxCell id="21" value="本地 MCP Proxy" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#6D28D9;" vertex="1" parent="1">
+      <mxGeometry x="390" y="136" width="220" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="22" value="server.mjs" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EDE9FE;strokeColor=#A78BFA;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#6D28D9;arcSize=20;" vertex="1" parent="1">
+      <mxGeometry x="710" y="136" width="130" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="23" value="1. 读取环境变量&#xa;CLAUDE_MCP_BASE_URL / API_KEY / MODEL" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDD6FE;strokeWidth=1.5;fontSize=15;fontStyle=1;fontColor=#0F172A;align=left;spacingLeft=16;arcSize=18;" vertex="1" parent="1">
+      <mxGeometry x="390" y="198" width="460" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="24" value="2. 暴露 ask_model 工具&#xa;统一接收 prompt / system / model / maxTokens" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDD6FE;strokeWidth=1.5;fontSize=15;fontStyle=1;fontColor=#0F172A;align=left;spacingLeft=16;arcSize=18;" vertex="1" parent="1">
+      <mxGeometry x="390" y="286" width="460" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="25" value="3. 组装 Claude Messages 请求&#xa;自动补全 /v1/messages 与请求头" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDD6FE;strokeWidth=1.5;fontSize=15;fontStyle=1;fontColor=#0F172A;align=left;spacingLeft=16;arcSize=18;" vertex="1" parent="1">
+      <mxGeometry x="390" y="374" width="460" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="26" value="4. 解析并归一化返回&#xa;输出 model / stop_reason / usage / text" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDD6FE;strokeWidth=1.5;fontSize=15;fontStyle=1;fontColor=#0F172A;align=left;spacingLeft=16;arcSize=18;" vertex="1" parent="1">
+      <mxGeometry x="390" y="462" width="460" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="27" value="边界：单工具 / 单 provider / 非流式 / 无会话状态" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F5F3FF;strokeColor=#C4B5FD;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#7C3AED;arcSize=18;" vertex="1" parent="1">
+      <mxGeometry x="390" y="550" width="460" height="58" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="30" value="" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ECFDF3;strokeColor=#86EFAC;strokeWidth=2;arcSize=20;" vertex="1" parent="1">
+      <mxGeometry x="920" y="140" width="280" height="420" as="geometry"/>
+    </mxCell>
+    <mxCell id="31" value="Claude 兼容上游" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#059669;" vertex="1" parent="1">
+      <mxGeometry x="950" y="165" width="210" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="32" value="Claude 官方" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#BBF7D0;strokeWidth=1.5;fontSize=16;fontStyle=1;fontColor=#0F172A;arcSize=16;" vertex="1" parent="1">
+      <mxGeometry x="950" y="225" width="220" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="33" value="Claude 兼容网关&#xa;GPT / Gemini 包装上游" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#BBF7D0;strokeWidth=1.5;fontSize=15;fontStyle=1;fontColor=#0F172A;arcSize=16;" vertex="1" parent="1">
+      <mxGeometry x="950" y="300" width="220" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="34" value="POST /v1/messages&#xa;x-api-key + anthropic-version" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#DCFCE7;strokeColor=#4ADE80;strokeWidth=1.5;fontSize=14;fontStyle=1;fontColor=#166534;arcSize=18;" vertex="1" parent="1">
+      <mxGeometry x="950" y="395" width="220" height="82" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="100" value="MCP stdio" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=classic;endFill=1;strokeColor=#4F46E5;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#4338CA;labelBackgroundColor=#EEF2FF;" edge="1" parent="1" source="15" target="24">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="101" value="HTTPS POST" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=classic;endFill=1;strokeColor=#7C3AED;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#6D28D9;labelBackgroundColor=#F5F3FF;" edge="1" parent="1" source="25" target="34">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="102" value="JSON response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=classic;endFill=1;dashed=1;strokeColor=#10B981;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#047857;labelBackgroundColor=#ECFDF5;" edge="1" parent="1" source="34" target="26">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="900" y="512"/>
+          <mxPoint x="900" y="497"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="103" value="统一结果 JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=classic;endFill=1;dashed=1;strokeColor=#0EA5E9;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#0369A1;labelBackgroundColor=#E0F2FE;" edge="1" parent="1" source="26" target="16">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="350" y="575"/>
+          <mxPoint x="350" y="576"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="110" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=classic;endFill=1;strokeColor=#A78BFA;strokeWidth=1.5;" edge="1" parent="1" source="23" target="24">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="111" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=classic;endFill=1;strokeColor=#A78BFA;strokeWidth=1.5;" edge="1" parent="1" source="24" target="25">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="112" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=classic;endFill=1;strokeColor=#A78BFA;strokeWidth=1.5;" edge="1" parent="1" source="25" target="26">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

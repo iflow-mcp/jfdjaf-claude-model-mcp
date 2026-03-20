@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "mcp-model-proxy": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "node",
+        "/path/to/mcp-model-proxy/server.mjs"
+      ],
+      "env": {
+        "CLAUDE_MCP_BASE_URL": "https://your-base-url",
+        "CLAUDE_MCP_API_KEY": "your-token",
+        "CLAUDE_MCP_MODEL": "claude-sonnet-4-5",
+        "CLAUDE_MCP_ANTHROPIC_VERSION": "2023-06-01",
+        "CLAUDE_MCP_TIMEOUT_MS": "60000"
+      }
+    }
+  }
+}
