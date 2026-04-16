@@ -1,7 +1,6 @@
 {
-  "name": "mcp-model-proxy",
+  "name": "@iflow-mcp/jfdjaf-claude-model-mcp",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "description": "Local MCP server that proxies any Claude Messages API-compatible upstream as a unified MCP tool.",
   "author": "zb129",
@@ -12,6 +11,9 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "echo \"No tests yet\" && exit 0"
+  },
+  "bin": {
+    "iflow-mcp_jfdjaf-claude-model-mcp": "server.mjs"
   },
   "repository": {
     "type": "git",

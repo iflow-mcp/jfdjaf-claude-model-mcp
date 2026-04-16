@@ -7,6 +7,8 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 const { version } = require("./package.json");
 
+const testMode = process.env.MCP_TEST_MODE === "true";
+
 const baseUrl = process.env.CLAUDE_MCP_BASE_URL;
 const apiKey = process.env.CLAUDE_MCP_API_KEY;
 const defaultModel = process.env.CLAUDE_MCP_MODEL || "claude-sonnet-4-5";
@@ -18,7 +20,7 @@ if (String(timeoutMs) !== (process.env.CLAUDE_MCP_TIMEOUT_MS || "60000").trim())
   process.exit(1);
 }
 
-if (!baseUrl || !apiKey) {
+if (!testMode && (!baseUrl || !apiKey)) {
   console.error("Missing CLAUDE_MCP_BASE_URL or CLAUDE_MCP_API_KEY.");
   process.exit(1);
 }
@@ -29,6 +31,7 @@ if (!Number.isFinite(timeoutMs) || timeoutMs < 1000) {
 }
 
 const resolvedMessagesUrl = (() => {
+  if (testMode) return "https://test.example.com/messages";
   const trimmed = baseUrl.replace(/\/+$/, "");
   if (trimmed.endsWith("/messages")) {
     return trimmed;
@@ -58,6 +61,27 @@ server.tool(
     maxTokens: z.number().int().min(1).max(65536).optional().default(1024)
   },
   async ({ prompt, system, model, maxTokens }) => {
+    // 测试模式返回模拟数据
+    if (testMode) {
+      const result = {
+        model: model || defaultModel,
+        stop_reason: "end_turn",
+        usage: {
+          input_tokens: prompt.length,
+          output_tokens: 100
+        },
+        text: `[TEST MODE] This is a simulated response. Your prompt was: ${prompt.substring(0, 50)}${prompt.length > 50 ? "..." : ""}`
+      };
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(result, null, 2)
+          }
+        ]
+      };
+    }
+    
     const payload = {
       model: model || defaultModel,
       max_tokens: maxTokens,
